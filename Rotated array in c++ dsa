@@ -1,0 +1,26 @@
+class Solution {
+public:
+    void rotate(vector<int>& nums, int k) {
+        vector<int>result;
+        int n=nums.size();
+         k=k%n;
+        for(int i=0;i<n/2;i++){
+        swap(nums[i],nums[n-1-i]);
+        }
+
+        for(int j=0;j<k/2;j++)
+        {
+        swap(nums[j],nums[k-1-j]);
+        }
+
+       int start=k;
+       int end=n-1;
+       while(start<end)
+       {
+        swap(nums[start],nums[end]);
+       start++;
+       end--;   
+       }
+
+    }
+};
